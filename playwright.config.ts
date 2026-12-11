@@ -41,6 +41,7 @@ export default defineConfig({
       use: {
         ...devices['Desktop Chrome'],
         channel: 'msedge',
+        baseURL: process.env.BASE_URL || 'https://demowebshop.tricentis.com',
       },
     },
   ],
