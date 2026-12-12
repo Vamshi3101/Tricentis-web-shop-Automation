@@ -4,46 +4,46 @@ import {faker} from "@faker-js/faker/locale/en_IN";
 const EMAIL:string = process.env.EMAIL??faker.internet.email();
 const PASSWORD:string = process.env.PASSWORD??faker.internet.password();
 const LOGIN = "Log in";
-test('Empty credentials',async ({page})=>{
+test('should reject empty credentials',async ({page})=>{
     await page.goto('/login');
     await page.getByLabel('Email').clear();
     await page.getByLabel('Password').clear();
     await page.getByRole("button",{name:LOGIN}).click();
     const errorMessage = page.getByText('No customer account found');
     await expect(errorMessage).toBeVisible();
-    expect(page.getByRole("button", {name: LOGIN})).toBeTruthy();
+    await expect(page.getByRole("button", {name: LOGIN})).toBeVisible();
 });
-test('Unregistered email',async ({page})=>{
+test('should reject an unregistered email',async ({page})=>{
     await page.goto('/login');
     await page.getByLabel('Email').fill(faker.internet.email());
     await page.getByLabel('Password').fill(PASSWORD);
     await page.getByRole("button",{name:LOGIN}).click();
     const errorMessage = page.getByText('No customer account found');
     await expect(errorMessage).toBeVisible();
-    expect(page.getByRole("button", {name: LOGIN})).toBeTruthy();
+    await expect(page.getByRole("button", {name: LOGIN})).toBeVisible();
 });
-test('Invalid Email',async ({page})=>{
+test('should reject an invalid email format',async ({page})=>{
     await page.goto('/login');
     await page.getByLabel('Email').fill(faker.person.firstName());
     await page.getByRole("button",{name:LOGIN}).click();
     const emailError = page.locator('span[data-valmsg-for="Email"]');
     await expect(emailError).toBeVisible();
     await expect(emailError).toHaveText('Please enter a valid email address.');
-    expect(page.getByRole("button", {name: LOGIN})).toBeTruthy();
+    await expect(page.getByRole("button", {name: LOGIN})).toBeVisible();
 });
-test('Wrong password',async ({page})=>{
+test('should reject an incorrect password',async ({page})=>{
     await page.goto('/login');
     await page.getByLabel('Email').fill(EMAIL);
     await page.getByLabel('Password').fill(faker.person.firstName());
     await page.getByRole("button",{name:LOGIN}).click();
     const errorMessage =  page.getByText("The credentials provided are incorrect");
     await expect(errorMessage).toBeVisible();
-    expect(page.getByRole("button", {name: LOGIN})).toBeTruthy();
+    await expect(page.getByRole("button", {name: LOGIN})).toBeVisible();
 });
-test('Successful login flow',async ({page})=>{
+test('should login successfully with valid credentials',async ({page})=>{
     await page.goto('/login');
     await page.getByLabel('Email').fill(EMAIL);
     await page.getByLabel('Password').fill(PASSWORD);
     await page.getByRole("button",{name:'Log in'}).click();
-    expect(page.getByRole("link", {name: EMAIL})).toBeTruthy();
+    await expect(page.getByRole("link", {name: EMAIL})).toBeVisible();
 });
