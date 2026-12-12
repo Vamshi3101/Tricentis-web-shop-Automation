@@ -10,9 +10,10 @@ test('should validate product details',async ({page})=>{
 test('should alert when empty search is done',async({page})=>{
    await page.goto('');
    await page.locator("#small-searchterms").clear();
-   page.on('dialog',(dialog)=>{
-       expect(dialog.message()).toBe("Please enter some search keyword");
-       dialog.dismiss();
-   })
-   await page.getByRole("button", { name: 'Search' }).click();
+   const alertDialog = page.waitForEvent("dialog");
+   const clickPromise= page.getByRole("button", { name: 'Search' }).click();
+   const alert = await alertDialog;
+   expect(alert.message()).toBe('Please enter some search keyword');
+   await alert.dismiss();
+   await clickPromise;
 });
