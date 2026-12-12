@@ -1,9 +1,8 @@
 import {expect, test} from "@playwright/test";
-import 'dotenv/config';
 import {faker} from "@faker-js/faker/locale/en_IN";
 
-const EMAIL:string = process.env.EMAIL!;
-const PASSWORD:string = process.env.PASSWORD!;
+const EMAIL:string = process.env.EMAIL??faker.internet.email();
+const PASSWORD:string = process.env.PASSWORD??faker.internet.password();
 test('Empty credentials',async ({page})=>{
     await page.goto('/login');
     await page.getByLabel('Email').clear();
