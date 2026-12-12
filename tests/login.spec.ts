@@ -12,6 +12,7 @@ test('should reject empty credentials',async ({page})=>{
     const errorMessage = page.getByText('No customer account found');
     await expect(errorMessage).toBeVisible();
     await expect(page.getByRole("button", {name: LOGIN})).toBeVisible();
+    await expect(page.getByRole('link', { name: EMAIL })).not.toBeVisible();
 });
 test('should reject an unregistered email',async ({page})=>{
     await page.goto('/login');
@@ -21,6 +22,7 @@ test('should reject an unregistered email',async ({page})=>{
     const errorMessage = page.getByText('No customer account found');
     await expect(errorMessage).toBeVisible();
     await expect(page.getByRole("button", {name: LOGIN})).toBeVisible();
+    await expect(page.getByRole('link', { name: EMAIL })).not.toBeVisible();
 });
 test('should reject an invalid email format',async ({page})=>{
     await page.goto('/login');
@@ -30,6 +32,7 @@ test('should reject an invalid email format',async ({page})=>{
     await expect(emailError).toBeVisible();
     await expect(emailError).toHaveText('Please enter a valid email address.');
     await expect(page.getByRole("button", {name: LOGIN})).toBeVisible();
+    await expect(page.getByRole('link', { name: EMAIL })).not.toBeVisible();
 });
 test('should reject an incorrect password',async ({page})=>{
     await page.goto('/login');
@@ -39,6 +42,7 @@ test('should reject an incorrect password',async ({page})=>{
     const errorMessage =  page.getByText("The credentials provided are incorrect");
     await expect(errorMessage).toBeVisible();
     await expect(page.getByRole("button", {name: LOGIN})).toBeVisible();
+    await expect(page.getByRole('link', { name: EMAIL })).not.toBeVisible();
 });
 test('should login successfully with valid credentials',async ({page})=>{
     await page.goto('/login');
