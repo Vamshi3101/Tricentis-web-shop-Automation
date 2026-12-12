@@ -34,7 +34,7 @@ test('should show product details when exact match is searched and clicked',asyn
     await expect(page.locator(".product-review-links")).toBeVisible();
 });
 
-test.only('should show one or more product details when partial text is entered', async ({page})=>{
+test('should show one or more product details when partial text is entered', async ({page})=>{
     await page.goto('/');
     await page.locator("#small-searchterms").fill("Blue Jean");
     await page.getByRole("button", { name: 'Search' }).click();
