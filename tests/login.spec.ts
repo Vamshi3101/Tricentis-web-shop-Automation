@@ -22,7 +22,7 @@ test('Unregistered email',async ({page})=>{
     await expect(errorMessage).toBeVisible();
     expect(page.getByRole("button", {name: LOGIN})).toBeTruthy();
 });
-test.only('Invalid Email',async ({page})=>{
+test('Invalid Email',async ({page})=>{
     await page.goto('/login');
     await page.getByLabel('Email').fill(faker.person.firstName());
     await page.getByRole("button",{name:LOGIN}).click();
