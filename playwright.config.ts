@@ -4,14 +4,17 @@ import { defineConfig, devices } from '@playwright/test';
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
  */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
-
-// @ts-ignore
-/**
- * See https://playwright.dev/docs/test-configuration.
- */
+import dotenv from 'dotenv';
+import path from 'path';
+dotenv.config({ path: path.resolve(__dirname, '.env') });
+const requiredEnv = ['EMAIL', 'PASSWORD'] as const;
+for (const key of requiredEnv) {
+  if (!process.env[key]?.trim()) {
+    throw new Error(
+        `Missing required environment variable: ${key}. Check your .env file or CI secrets.`
+    );
+  }
+}
 export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
