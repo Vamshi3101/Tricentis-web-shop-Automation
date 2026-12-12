@@ -1,16 +1,6 @@
 import {expect, test} from "@playwright/test";
 import {faker} from "@faker-js/faker/locale/en_IN";
 
-
-const requiredEnv = ['EMAIL', 'PASSWORD'] as const;
-
-for (const key of requiredEnv) {
-    if (!process.env[key]?.trim()) {
-        throw new Error(
-            `Missing required environment variable: ${key}. Check your .env file or CI secrets.`
-        );
-    }
-}
 const EMAIL:string = process.env.EMAIL!;
 const PASSWORD:string = process.env.PASSWORD!;
 const LOGIN = "Log in";
