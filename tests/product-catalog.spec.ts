@@ -30,13 +30,23 @@ test('should display a no results found message when non existent product is sea
 test('should show product details when exact match is searched and clicked',async ({page})=>{
     await page.goto('/');
     await page.locator("#small-searchterms").fill("Blue Jeans");
-    await page.getByRole("presentation").first().click();
+    await page.locator('li.ui-menu-item').filter({hasText:/^Blue Jeans$/}).click();
+    await expect(page.locator('.product-name').getByRole("heading",{name:'Blue Jeans'})).toBeVisible();
     await expect(page.locator(".product-review-links")).toBeVisible();
 });
 
-test('should show one or more product details when partial text is entered', async ({page})=>{
+test('should return matching products for partial search', async ({page})=>{
     await page.goto('/');
     await page.locator("#small-searchterms").fill("Blue Jean");
+    await expect(page.locator('li.ui-menu-item').filter({hasText:/^Blue Jean.*/})).toBeVisible();
     await page.getByRole("button", { name: 'Search' }).click();
-    expect(await page.locator(".item-box").count()).toBeGreaterThanOrEqual(1);
+    await expect(page.locator(".item-box").first()).toBeVisible();
+});
+
+test('should return matching products case insensitive', async ({page})=>{
+    await page.goto('/');
+    await page.locator("#small-searchterms").fill("bLuE jeAns");
+    await expect(page.locator('li.ui-menu-item').filter({hasText:/^Blue Jeans.*/})).toBeVisible();
+    await page.getByRole("button", { name: 'Search' }).click();
+    await expect(page.locator(".item-box").first()).toBeVisible();
 });
